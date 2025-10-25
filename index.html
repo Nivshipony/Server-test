@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>הסבר קצר — set / setAll / get</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* small, focused overrides for the Hebrew landing page */
+    body {direction:rtl}
+    .hp-hero{padding:3rem 1rem;text-align:right}
+    .hp-card{max-width:900px;margin:0 auto;background:linear-gradient(180deg,#061822,#04101a);padding:1.6rem;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    .hp-title{font-size:1.6rem;color:var(--accent);margin-bottom:0.25rem}
+    .hp-lede{color:var(--muted);margin-bottom:1rem}
+    dl{margin:0;padding:0}
+    dt{font-weight:700;margin-top:0.8rem}
+    dd{margin:0 0 0.6rem 0;color:var(--muted)}
+    .hp-bottom{margin-top:1.2rem;padding-top:1rem;border-top:1px dashed rgba(255,255,255,0.03)}
+    .hp-cta{display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:flex-end;margin-top:0.8rem}
+  </style>
+</head>
+<body>
+  <main class="container hp-hero" role="main">
+    <div class="hp-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+        <div style="flex:1">
+          <div class="hp-title">הסבר מהיר לפונקציות</div>
+          <div class="hp-lede">עמוד זה מיועד למראיין/בודק כדי להבין במהירות את ההתנהגות הרצויה של הפונקציות.</div>
+        </div>
+        <div style="text-align:left;min-width:160px">
+          <a class="btn" href="console.html">ללוח הבקרה (Console)</a>
+        </div>
+      </div>
+
+      <dl style="margin-top:1rem;">
+        <dt>set(i, v)</dt>
+        <dd>מעדכן את התא המקומי במקום i עם הערך v. לכל write מקומי מוקצה חותמת גרסה עולה שמשמשת להשוואת רלוונטיות מול setAll.</dd>
+
+        <dt>setAll(v)</dt>
+        <dd>מעדכן ערך גלובלי עבור כל התאים ומעלה את מונה הגרסאות המשותף. בעת קריאת get תושוו הגרסאות כדי להחליט איזה ערך הכי עדכני.</dd>
+
+        <dt>get(i)</dt>
+        <dd>מחזיר את הערך הנראה בתא i: אם הגרסה המקומית >= גרסת ה-setAll הוא יחזיר את הערך המקומי, אחרת יחזיר את ערך ה-setAll. אם אין ערך — undefined.</dd>
+      </dl>
+
+      <div class="hp-bottom">
+        <div style="font-weight:700;margin-bottom:0.45rem">הערה חשובה:</div>
+        <div style="color:var(--muted);">הערך האחרון שנרשם — בין פעולת <code>set</code> ל־<code>setAll</code> — הוא זה שיוחזר על־ידי <code>get</code>.</div>
+        <div class="hp-cta">
+          <a class="btn" href="console.html">פתח את ה־Console</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

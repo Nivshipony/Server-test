@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SetAll Demo — Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="top-controls" style="display:flex;gap:0.5rem;justify-content:flex-start;margin-bottom:0.6rem">
+        <button id="add-bugs" type="button" class="btn btn--muted">Add random bugs</button>
+        <button id="reveal-bugs" type="button" class="btn">Reveal bugs</button>
+        <button id="reset-software" type="button" class="btn btn--muted">Reset software</button>
+      </div>
+      <h1>Console — set / setAll / get</h1>
+  <p class="lede">Interactive console showing internal state and function calls — enter commands like <code>set(1,1)</code>, <code>setAll(2)</code>, <code>get(1)</code>.</p>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section aria-labelledby="console-heading">
+  <h2 id="console-heading">Call interface — Console</h2>
+
+      <div class="panel panel--clean">
+        <div class="topbar">
+          <div class="help">
+            <small>Type one command per line: <code>set(i,v)</code>, <code>setAll(v)</code>, <code>get(i)</code>. The console shows output only for <code>get</code>.</small>
+          </div>
+        </div>
+
+        <div class="state-visual">
+          <div class="array-visual" aria-label="Array visualization">
+            <!-- 10 cells -->
+            <div id="cells" class="cells"></div>
+          </div>
+
+          <div class="card card--global" aria-live="polite">
+            <h4>setAll</h4>
+            <div id="global" class="mono">{ value: — , version: v0 }</div>
+          </div>
+        </div>
+
+        <div class="cmd-and-out" style="display:flex;gap:1rem;align-items:center;justify-content:center;margin-top:1rem;flex-wrap:wrap;">
+          <div class="cmd-box" style="flex:1;min-width:320px;max-width:720px;">
+            <form id="cmd-form" class="cmd-form" action="#" onsubmit="return false;" aria-label="Command form">
+                <label for="cmd" class="sr-only">Command</label>
+              <input id="cmd" name="cmd" type="text" autocomplete="off" placeholder='e.g. set(2, 5)  or  setAll("x")' aria-label="command input">
+              <div class="cmd-actions" style="margin-top:0.6rem;display:flex;gap:0.5rem;">
+                <button id="cmd-submit" class="btn">Run</button>
+                <button id="cmd-clear" type="button" class="btn btn--muted">Clear</button>
+              </div>
+              <div class="shortcuts" style="margin-top:0.6rem;display:flex;gap:0.5rem;justify-content:center;">
+                <button class="btn btn--muted" onclick="document.getElementById('cmd').value='setAll(2)';return false;">setAll(2)</button>
+                <button class="btn btn--muted" onclick="document.getElementById('cmd').value='set(1,1)';return false;">set(1,1)</button>
+                <button class="btn btn--muted" onclick="document.getElementById('cmd').value='get(1)';return false;">get(1)</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="out-box" style="width:420px;min-width:260px;">
+            <div class="output-big panel">
+              <pre id="out" class="mono" aria-live="polite">(empty)</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-area" style="margin-top:1rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h4>Log</h4>
+            <div>
+              <button id="save-bug" type="button" class="btn btn--muted">Save bug</button>
+            </div>
+          </div>
+          <ol id="oplog" class="oplog"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- single output target kept above next to the command -->
+
+  <!-- Bug log modal -->
+  <div id="bug-modal" class="modal" aria-hidden="true">
+    <div class="modal-inner panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
+        <h4 id="bug-modal-title">Bug</h4>
+        <div><button id="close-bug-modal" class="btn btn--muted">Close</button></div>
+      </div>
+      <pre id="bug-modal-logs" class="mono" style="white-space:pre-wrap;margin-top:0.6rem;max-height:300px;overflow:auto"></pre>
+    </div>
+  </div>
+
+  <!-- Saved-bug tabs (bottom) -->
+  <div id="bug-tabs" class="bug-tabs container" aria-live="polite" style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+  <small>Demo interface — interactions and logs are stored in-browser only (session).</small>
+  <a class="muted" href="index.html">Back to overview</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
